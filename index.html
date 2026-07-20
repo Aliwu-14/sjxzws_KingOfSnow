@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>蜜雪冰城60亿利润碾压20元奶茶同行</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#E6212A;--orange:#F4A261;--blue:#264653;--grey:#8D99AE;--bg:#FAFAFA;--text:#1A1A2E;--muted:#666}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+
+/* Sections */
+section{max-width:960px;margin:0 auto;padding:80px 24px 90px}
+.part-label{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:2px;padding:3px 12px;border-radius:20px;margin-bottom:16px}
+h1.article-title{font-size:42px;font-weight:900;line-height:1.2;margin-bottom:8px;color:var(--red)}
+h2.section-title{font-size:28px;font-weight:800;margin:48px 0 20px;color:var(--blue);border-left:4px solid var(--red);padding-left:14px}
+p{margin-bottom:18px;font-size:17px;color:#333}
+p.lead{font-size:20px;color:#444;border-left:3px solid var(--orange);padding-left:16px;margin:24px 0}
+blockquote{background:#FFF3F3;border-left:4px solid var(--red);padding:16px 20px;margin:24px 0;border-radius:0 8px 8px 0;font-style:italic}
+.chart-wrap{background:#fff;border-radius:12px;padding:24px;margin:32px 0;box-shadow:0 4px 24px rgba(0,0,0,0.08);text-align:center}
+.chart-wrap img.chart{max-width:100%;height:auto;border-radius:8px}
+.chart-caption{font-size:13px;color:var(--muted);margin-top:10px;text-align:left}
+.chart-caption span{display:inline-block;background:#f5f5f5;padding:2px 8px;border-radius:4px}
+
+/* Asset grids */
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:8px 0}
+.asset-grid img{width:100%;height:auto;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.asset-grid img:hover{transform:scale(1.03);box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.asset-cap{font-size:13px;color:var(--muted);text-align:center;margin:18px 0 4px;font-weight:600}
+.asset-hero{display:block;max-width:100%;margin:16px auto;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.asset-full{width:100%;height:auto;border-radius:12px;margin:12px 0;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.snowking-marquee{text-align:center;margin:8px 0 20px;font-size:14px;color:var(--muted)}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:24px 0}
+.stat-card{background:#fff;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.07)}
+.stat-card .number{font-size:36px;font-weight:900;color:var(--red)}
+.stat-card .label{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* Voting */
+.vote-block{background:linear-gradient(135deg,#FCE4E4,#FFF0E0);border:none;border-radius:16px;padding:28px;margin:32px 0;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.vote-block h3{color:var(--red);font-size:20px;margin-bottom:18px}
+.vote-options{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.vote-btn{background:var(--red);border:none;color:#fff;padding:10px 22px;border-radius:24px;cursor:pointer;font-size:15px;transition:all .2s;user-select:none}
+.vote-btn:hover,.vote-btn.selected{background:#C41E2A;color:#fff}
+.vote-result{display:none;margin-top:16px;font-size:15px;color:var(--blue);font-weight:600}
+
+/* Click reveal */
+.click-reveal{background:var(--blue);color:#fff;border:none;border-radius:12px;padding:18px 20px;margin:24px 0;text-align:center;cursor:pointer;transition:all .3s;box-shadow:0 6px 20px rgba(38,70,83,0.22)}
+.click-reveal:hover{background:#1d3a46;transform:scale(1.01)}
+.click-reveal .reveal-content{display:none;margin-top:20px}
+.click-reveal.open .reveal-content{display:block}
+.click-reveal .toggle-icon{font-size:18px;color:#fff;font-weight:600;letter-spacing:1px}
+
+/* Keywords */
+.kw-container{background:#fff;border-radius:16px;padding:32px;margin:32px 0;text-align:center}
+.kw-word{display:inline-block;padding:8px 18px;border-radius:8px;margin:6px;font-weight:600;animation:kw-float .6s ease both}
+@keyframes kw-float{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.kw-high{background:#FFE4E1;color:var(--red)}
+.kw-mid{background:#FFF3E0;color:#E65100}
+.kw-low{background:#E3F2FD;color:var(--blue)}
+.kw-sub{background:#F1F8E9;color:#2E7D32}
+.bg-texture{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;object-fit:cover;opacity:0.06;pointer-events:none}
+
+/* Tooltip */
+.tooltip-chart{position:relative;display:inline-block;cursor:pointer}
+.tooltip-chart .tooltip-text{visibility:hidden;background:rgba(38,70,83,0.95);color:#fff;padding:14px 18px;border-radius:8px;font-size:14px;line-height:1.6;position:absolute;bottom:110%;left:50%;transform:translateX(-50%);white-space:normal;z-index:10;max-width:320px;opacity:0;transition:opacity .2s}
+.tooltip-chart:hover .tooltip-text{visibility:visible;opacity:1}
+
+/* Outfit */
+.outfit-section{background:#FFF5F5;border-radius:16px;padding:32px;margin:32px 0;text-align:center}
+.outfit-section h3{color:var(--red);font-size:20px;margin-bottom:8px}
+.outfit-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.outfit-btn{background:#F5F0EB;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;font-size:14px;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
+.outfit-btn:hover,.outfit-btn.active{background:var(--red);color:#fff;border:none;box-shadow:0 2px 8px rgba(230,33,42,0.3)}
+.outfit-preview{margin:20px auto;max-width:320px;text-align:center}
+.outfit-preview img{max-width:100%;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.outfit-desc{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* 灵动增强层 */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal--stagger>*{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal--stagger.in-view>*{opacity:1;transform:none}
+.reveal--stagger.in-view>*:nth-child(2){transition-delay:.08s}
+.reveal--stagger.in-view>*:nth-child(3){transition-delay:.16s}
+.reveal--stagger.in-view>*:nth-child(4){transition-delay:.24s}
+.reveal--stagger.in-view>*:nth-child(5){transition-delay:.32s}
+.reveal--stagger.in-view>*:nth-child(6){transition-delay:.40s}
+.reveal--stagger.in-view>*:nth-child(n+7){transition-delay:.48s}
+.split-char{display:inline-block;transform:translateY(115%);transition:transform .9s cubic-bezier(.16,1,.3,1);will-change:transform}
+.split-char.in{transform:translateY(0)}
+[data-magnetic]{transition:transform .25s cubic-bezier(.16,1,.3,1);display:inline-block}
+
+/* Progress bar */
+#progress-bar{position:fixed;bottom:0;left:0;height:3px;background:var(--orange);z-index:200;width:100%}
+
+/* Footer */
+footer{background:var(--blue);color:rgba(255,255,255,0.8);text-align:center;padding:40px 24px;font-size:13px;line-height:1.8}
+
+/* Responsive */
+@media(max-width:768px){
+  h1.article-title{font-size:28px}
+  h2.section-title{font-size:22px}
+  section{padding:60px 16px}
+}
+
+/* Cover */
+.cover{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;background:#000;max-width:none;margin:0;padding:0}
+.cover-img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Hero */
+.hero{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;background:var(--bg);}
+
+.hero-king{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:clamp(200px,28vw,400px);height:auto;object-fit:contain;z-index:3;filter:drop-shadow(0 14px 30px rgba(0,0,0,0.38));animation:kingBob 1.6s ease-in-out infinite;will-change:transform;}
+@keyframes kingBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 12px))}}
+.hero-choir{position:absolute;left:4%;bottom:14%;width:92%;display:flex;justify-content:space-between;align-items:flex-end;z-index:2;pointer-events:none;}
+.choir-king{width:clamp(50px,8vw,104px);height:auto;object-fit:contain;opacity:.82;transform-origin:bottom center;}
+.choir-king:nth-child(1){animation:choirSway 1.4s ease-in-out -0.10s infinite}
+.choir-king:nth-child(2){animation:choirSway 1.4s ease-in-out -0.40s infinite}
+.choir-king:nth-child(3){animation:choirSway 1.4s ease-in-out -0.70s infinite}
+.choir-king:nth-child(4){animation:choirSway 1.4s ease-in-out -1.00s infinite}
+.choir-king:nth-child(5){animation:choirSway 1.4s ease-in-out -1.30s infinite}
+.choir-king:nth-child(6){animation:choirSway 1.4s ease-in-out -1.60s infinite}
+@keyframes choirSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.hero-hint{position:absolute;left:50%;bottom:1.4%;transform:translateX(-50%);color:rgba(255,255,255,0.8);font-size:13px;letter-spacing:2px;z-index:5;animation:hintBob 2s ease-in-out infinite;}
+@keyframes hintBob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,5px);opacity:.95}}
+
+/* Sources part */
+.sources-part{background:#fff;border-top:3px solid var(--orange);padding:60px 24px 80px}
+.sources-inner{max-width:960px;margin:0 auto}
+.sources-part .section-title{border-left:4px solid var(--orange);padding-left:14px;color:#1a1a1a;margin-bottom:6px}
+.sources-note{color:#666;font-size:14px;margin:8px 0 24px;line-height:1.6}
+.src-group{margin-bottom:26px}
+.src-cat{font-size:16px;font-weight:700;color:var(--red);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #eee}
+.src-list{list-style:none;margin:0;padding:0}
+.src-item{padding:9px 0;border-bottom:1px dashed #eee;line-height:1.6}
+.src-title{display:block;font-weight:600;color:#222;font-size:15px}
+.src-url{display:block;color:var(--blue);font-size:13px;word-break:break-all;text-decoration:underline}
+.src-url:hover{color:var(--orange)}
+</style>
+</head>
+<body>
+<img src="images/bg_1.jpg" alt="" class="bg-texture">
+<div id="progress-bar"></div>
+
+<section class="cover" id="cover">
+  <img class="cover-img" src="images/111.png" alt="封面">
+</section>
+
+<section class="hero" id="hero">
+  <img class="hero-king" id="heroKing" src="images/king_gong_c.png" alt="雪王">
+  <div class="hero-choir" aria-hidden="true">
+    <img class="choir-king" src="images/king_main.png" alt="">
+    <img class="choir-king" src="images/king_gong_l.png" alt="">
+    <img class="choir-king" src="images/king_main.png" alt="">
+    <img class="choir-king" src="images/king_main.png" alt="">
+    <img class="choir-king" src="images/king_gong_r.png" alt="">
+    <img class="choir-king" src="images/king_main.png" alt="">
+  </div>
+  <div class="hero-hint">↓ 向下滚动探索</div>
+</section>
+
+<section id="p1">
+  <span class="part-label">第一部分</span>
+  <h1 class="article-title" data-split>蜜雪冰城60亿利润碾压20元奶茶同行:6元一杯的它做对了什么?</h1>
+  <img src="images/p1_1.jpg?v=4" alt="雪王3D渲染" class="asset-hero reveal" loading="lazy">
+  <p class="snowking-marquee">-- 雪王驾到 ❄️ --</p>
+  <p class="lead">"你爱我,我爱你,蜜雪冰城甜蜜蜜--" 2025年3月,当这首魔性的"雪王之歌"从大街小巷来到香港交易所,这个严肃正经的场合迎来了史上最"嬉皮笑脸"的上市仪式。</p>
+  <p class="reveal">那个画面大概是:人们一抬头,只见台上一团头顶王冠的大白胖子挥起自己的小短胳膊,举起锣锤,敲下锣钟。在钟声回荡之时,"甜蜜蜜"的雪王主题曲开始播放,台上一排雪王分身开始随着歌曲欢快地摇摆......</p>
+  <p class="reveal">难以想象,这个看上去有些"抽象胡闹"的"雪王见面会"背后,竟是一家2025年年利润接近<b>45.4亿</b>的上市公司。</p>
+  <blockquote>让我们来看看如今的行情--在茶饮行业,蜜雪的44.54亿净利润,是奈雪的茶(-9.26亿)、茶百道(4.80亿)、古茗(14.93亿)三家利润加总也够不着的数目。</blockquote>
+  <div class="chart-wrap reveal"><img src="charts/p1_uprice.jpg?v=4" alt="品牌客单价对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:各品牌官方小程序/菜单(2024)</span></div></div>
+  <div class="chart-wrap reveal"><img src="charts/p1_revenue.jpg?v=4" alt="主营业务收入对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:各品牌2024年年报及招股书</span></div></div>
+  <div class="chart-wrap reveal"><img src="charts/p1_netprofit.jpg?v=4" alt="品牌净利润对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:各品牌2024年财报</span></div></div>
+  <p class="reveal">据窄门餐眼、GeoQ智图、红餐网统计,2024年,现制茶饮店的全国净关店数约1.5万-1.8万家,相当于平均每天约有48家店铺倒闭,茶饮行业似乎迎来了大萧条时代。</p>
+  <div class="chart-wrap reveal"><img src="charts/p1_closure.png?v=4" alt="行业关店规模" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:窄门餐眼、GeoQ智图、红餐网(2024)</span></div></div>
+  <p class="reveal">那问题来了:在这场现制茶饮店的"集体大退潮"中,当绝大多数品牌都只能"省吃俭用"之时,为何这个看起来最"不正经"的选手,能以远低于大部分同行的6块钱的商品均价,交出最亮眼的成绩单?</p>
+</section>
+
+<section id="p2">
+  <span class="part-label">第二部分</span>
+  <h2 class="section-title" data-split>自产而强</h2>
+  <p class="reveal">让我们猜猜,"薄利多销"和"赚取加盟费"应该是大多数朋友心中想到的主要答案吧。</p>
+  <p class="reveal">真的有这么简单吗?</p>
+  <div class="vote-block reveal" id="vote1">
+    <h3>猜一猜:雪王为啥这么赚钱?</h3>
+    <div class="vote-options">
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v1')">薄利多销</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v1')">火爆IP</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v1')">加盟费</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v1')">供应链优势</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v1')">其他奥秘</button>
+    </div>
+    <div class="vote-result" id="v1-result">感谢投票!答案在下方揭晓~</div>
+  </div>
+  <div class="click-reveal reveal" onclick="this.classList.toggle('open')">
+    <div class="toggle-icon">点击查看蜜雪冰城盈利奥秘 ▼</div>
+    <div class="reveal-content">
+      <div class="chart-wrap reveal"><img src="charts/p2_jfee.png?v=4" alt="加盟费对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪港股招股书</span></div></div>
+    </div>
+  </div>
+  <div class="chart-wrap reveal"><img src="charts/p2_istruct.png?v=4" alt="收入结构饼图" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城2024年港股年报</span></div></div>
+  <p class="reveal">从数据来看,蜜雪冰城的加盟费用确实是同行中最为昂贵的。然而,据蜜雪冰城2024年港股年报,我们可以清晰地看到,在蜜雪的收入构成中,<b>只有2.5%</b>来自加盟商缴纳的加盟费;而占了近乎全部收入的部分,居然是向各地的门店销售食材、包装材料和设备的收入。</p>
+  <p class="reveal">换句话说,蜜雪冰城的核心生意其实是<b>B2B</b>--4万多家门店实际上是它的"固定客户",向这些"客户"售卖柠檬浆、奶粉、杯子和吸管等,就是它真正的赚钱路子。</p>
+  <p class="reveal">所以,高价加盟费在蜜雪冰城的运行逻辑中的真实作用并非"收入",而是<strong>"筛选"</strong>。</p>
+  <div class="chart-wrap reveal"><img src="charts/p2_matcost.png?v=4" alt="食材成本占比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:艾媒咨询/蜜雪港股招股书</span></div></div>
+  <p class="reveal">蜜雪的原材料成本仅占售价的约30%,远低于行业45-55%的平均数据。这低价成本的背后是一套几乎独立的自产体系。</p>
+  <div class="chart-wrap reveal"><img src="charts/p2_selfrate.png?v=4" alt="原料自产率" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城港股招股书(自产率已超60%)</span></div></div>
+  <p class="asset-cap">蜜雪冰城自建五大生产基地与供应链体系</p>
+  <div class="asset-grid reveal">
+    <img src="images/p2_1.jpg?v=4" alt="雪王持柠檬水" loading="lazy">
+    <img src="images/p2_2.jpg?v=4" alt="雪王种柠檬树" loading="lazy">
+    <img src="images/p2_3.jpg?v=4" alt="供应链素材" loading="lazy">
+    <img src="images/p2_4.jpg?v=4" alt="生产基地" loading="lazy">
+    <img src="images/p2_5.jpg?v=4" alt="物流配送" loading="lazy">
+  </div>
+  <p class="reveal">原来,当行业还在讨论"水果损耗率"和"冷链物流费"时,蜜雪冰城已经在河南、海南、广西、重庆、安徽布局了<b>五大生产基地</b>,建成年产量高达165万吨的供应链体系。喝过蜜雪的朋友们应该都知道,蜜雪的热门产品其实是固定的--柠檬水和冰淇淋,由数据可知,蜜雪自建的工厂已经实现了奶粉和柠檬的100%自产。</p>
+  <div class="chart-wrap reveal"><img src="charts/p2_price.png?v=4" alt="核心单品价格" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城港股招股书</span></div></div>
+  <div class="chart-wrap reveal"><img src="charts/p2_gmargin.png?v=4" alt="毛利率趋势" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:A股招股书(2019-2021)及港股年报(2022-2024)</span></div></div>
+  <p class="reveal">2022年至2024年,在行业整体萧条、增速放缓的背景下,蜜雪的毛利率却从28.3%提升至32.4%,代表产品单价的横线三年以来保持稳定。</p>
+  <div class="chart-wrap reveal"><img src="charts/p2_schain.png?v=4" alt="供应链毛利倍率" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城港股招股书 + 内部测算</span></div></div>
+  <p class="reveal">加盟门店的毛利倍率高达<b>4.2倍</b>,远高于总部任何一环。</p>
+  <div class="stats-grid reveal--stagger">
+    <div class="stat-card reveal"><div class="number" data-counter="46479" data-suffix="">0</div><div class="label">蜜雪国内门店(2024年)</div></div>
+    <div class="stat-card reveal"><div class="number">4.2x</div><div class="label">加盟门店毛利倍率</div></div>
+    <div class="stat-card reveal"><div class="number" data-counter="60" data-suffix="%+">0%+</div><div class="label">原料自产率</div></div>
+    <div class="stat-card reveal"><div class="number">165万吨</div><div class="label">年供应链产能</div></div>
+  </div>
+  <div class="chart-wrap reveal"><img src="charts/p2_stores.png?v=4" alt="门店数量对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:CCFA《2025新茶饮TOP100》</span></div></div>
+  <p class="reveal">而越来越大的门店规模,反过来又进一步摊薄了供应链的成本......如此,便形成了使得一个消费者、加盟商与蜜雪冰城共同获益的良性循环。</p>
+  <div class="chart-wrap reveal"><img src="charts/p2_province.png?v=4" alt="门店分省分布" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城2024年报/招商证券</span></div></div>
+  <div class="chart-wrap reveal"><img src="charts/p2_map.png?v=4" alt="门店分布地图" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城2024年报/招商证券</span></div></div>
+  <p class="reveal">要让加盟商们源源不断地进货,还得让消费者们源源不断地进店消费。是什么让大部分的消费者在"奶茶山奶茶海里"选中了蜜雪冰城?</p>
+</section>
+
+<section id="p3">
+  <span class="part-label">第三部分</span>
+  <h2 class="section-title" data-split>落实而广</h2>
+  <p class="reveal">比起卖出一杯"服务味蕾的饮品",如今的新茶饮江湖好像更流行卖出一杯"服务身份的符号"。</p>
+  <div class="kw-container reveal" id="kw-area">
+    <p style="font-size:14px;color:#999;margin-bottom:16px;">行业中各品牌的定位关键词:</p>
+  </div>
+  <p class="reveal">各个品牌好像都不约而同地朝着一个"高端化"的方向发展。</p>
+  <div class="click-reveal reveal" onclick="this.classList.toggle('open')">
+    <div class="toggle-icon">点击查看茶饮界的联名大战 ▼</div>
+    <div class="reveal-content">
+      <div class="chart-wrap reveal"><img src="charts/p3_collab.jpg?v=4" alt="IP联名次数对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:澎湃新闻不完全统计</span></div></div>
+      <div class="chart-wrap reveal"><img src="charts/p3_marketing.jpg?v=4" alt="营销动作频次对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:澎湃新闻(2023-2024联名)</span></div></div>
+    </div>
+  </div>
+  <p class="reveal">据澎湃新闻不完全统计:奈雪的茶一年联名23次;瑞幸咖啡22次;霸王茶姬18次;喜茶14次;茶百道12次......而蜜雪冰城全年共联名9次,且九次联名均以联名元素装扮雪王形象的方式呈现,本质上仍是雪王为主角。</p>
+  <p class="asset-cap">喜茶 × IP 联名案例</p>
+  <div class="asset-grid reveal">
+    <img src="images/p3_heytea_1.jpg?v=4" alt="喜茶联名1" loading="lazy">
+    <img src="images/p3_heytea_2.jpg?v=4" alt="喜茶联名2" loading="lazy">
+    <img src="images/p3_heytea_3.jpg?v=4" alt="喜茶联名3" loading="lazy">
+  </div>
+  <p class="asset-cap">奈雪的茶 × IP 联名案例</p>
+  <div class="asset-grid reveal">
+    <img src="images/p3_nayuki_1.jpg?v=4" alt="奈雪联名1" loading="lazy">
+    <img src="images/p3_nayuki_2.jpg?v=4" alt="奈雪联名2" loading="lazy">
+    <img src="images/p3_nayuki_3.jpg?v=4" alt="奈雪联名3" loading="lazy">
+    <img src="images/p3_nayuki_4.jpg?v=4" alt="奈雪联名4" loading="lazy">
+  </div>
+  <p class="asset-cap">瑞幸咖啡 × IP 联名案例</p>
+  <div class="asset-grid reveal">
+    <img src="images/p3_luckin_1.jpg?v=4" alt="瑞幸联名1" loading="lazy">
+    <img src="images/p3_luckin_2.jpg?v=4" alt="瑞幸联名2" loading="lazy">
+    <img src="images/p3_luckin_3.jpg?v=4" alt="瑞幸联名3" loading="lazy">
+    <img src="images/p3_luckin_4.jpg?v=4" alt="瑞幸联名4" loading="lazy">
+  </div>
+  <p class="asset-cap">茶百道 × IP 联名案例</p>
+  <div class="asset-grid reveal">
+    <img src="images/p3_chabaidao_1.jpg?v=4" alt="茶百道联名1" loading="lazy">
+    <img src="images/p3_chabaidao_2.jpg?v=4" alt="茶百道联名2" loading="lazy">
+    <img src="images/p3_chabaidao_3.jpg?v=4" alt="茶百道联名3" loading="lazy">
+  </div>
+  <p class="asset-cap">雪王自身联名--始终以雪王为主角</p>
+  <div class="asset-grid reveal">
+    <img src="images/p3_mixue_1.jpg?v=4" alt="雪王联名1" loading="lazy">
+    <img src="images/p3_mixue_2.jpg?v=4" alt="雪王联名2" loading="lazy">
+    <img src="images/p3_mixue_3.jpg?v=4" alt="雪王联名3" loading="lazy">
+    <img src="images/p3_mixue_4.jpg?v=4" alt="雪王联名4" loading="lazy">
+    <img src="images/p3_mixue_5.jpg?v=4" alt="雪王联名5" loading="lazy">
+  </div>
+  <p class="reveal">当行业中大部分都在试图让消费者相信"你配得上这个价格的奖励"时,蜜雪冰城做了一个相反的选择:<strong>抓住"饮料能解渴"这个初始需求。</strong></p>
+  <p class="reveal">毕竟,"会口渴"可是一种人类的本能。</p>
+  <div class="chart-wrap reveal"><img src="charts/p3_citylevel.jpg?v=4" alt="门店城市层级分布" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城2024年报/招商证券</span></div></div>
+  <p class="reveal">门店数量靠前的省份占比多的其实是人口大省而非一线发达城市,三线及以下城市门店占比高达57.4%,河南省门店约2,935家居首。</p>
+  <div class="chart-wrap reveal"><img src="charts/p3_freq.jpg?v=4" alt="到店频次与人均消费" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城2024年报/招商证券</span></div></div>
+  <p class="reveal">数据显示,下沉市场的蜜雪冰城周均消费次数高达<b>5.5次</b>,比一线城市的3.2次高出2.3次,几乎实现了"每人每天一杯雪王"的惊人战绩。</p>
+  <p class="reveal">这进一步证明:抓住用户的"刚需问题"、把功夫落在实处的做法,也许比依靠"悦己"营销提高购买意愿的方式走得更远。</p>
+</section>
+
+<section id="p4">
+  <span class="part-label">第四部分</span>
+  <h2 class="section-title" data-split>亲民而立</h2>
+  <p class="reveal">在我们的认知里,"便宜"似乎总让人想到"没好货"。进一步地,当现做茶饮行业将奶茶均价抬到起码两位数的时候,几块钱的蜜雪冰城好像让人喝得有些"不好意思"。</p>
+  <p class="reveal">那均价6元的蜜雪冰城是如何将"低价"这把"双刃剑"变成百利而无一害的制胜法宝的呢?</p>
+  <div class="vote-block reveal" id="vote2">
+    <h3>提及蜜雪冰城这个品牌,你最先想到的是什么?</h3>
+    <div class="vote-options">
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">可爱雪王 IP 形象</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">6 元超高性价比奶茶</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">洗脑主题曲《蜜雪甜蜜蜜》</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">随处可见的街边门店</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">平价冰淇淋、柠檬水</button>
+      <button class="vote-btn" data-magnetic onclick="vote(this,'v2')">强大自产供应链</button>
+    </div>
+    <div class="vote-result" id="v2-result">感谢投票!</div>
+  </div>
+  <p class="reveal">而这就是雪王破局的秘诀:作为一个亲民的平价品牌,花钱请代言人、找热门IP联名,反而不太适合品牌的定位走向;不如像自产原料那样自建一个可爱亲切的IP,并且下功夫让它一步步地"火起来",在心智上潜移默化地影响消费者,乃至成为能够连接消费者的文化符号,在更符合品牌定位的情况下,让"购买羞耻"逐渐消失,让"购买意愿"稳步提升。</p>
+  <div class="stats-grid reveal--stagger">
+    <div class="stat-card reveal"><div class="number">2238.1万</div><div class="label">B站主题曲播放量</div></div>
+    <div class="stat-card reveal"><div class="number">170万+</div><div class="label">QQ音乐收藏量</div></div>
+    <div class="stat-card reveal"><div class="number">32.9亿</div><div class="label">抖音主题词播放量</div></div>
+    <div class="stat-card reveal"><div class="number">1908.8万</div><div class="label">《雪王驾到》B站播放量</div></div>
+  </div>
+  <p class="reveal">据统计,蜜雪冰城主题曲在B站的累计播放量已突破2238.1万次,QQ音乐单平台收藏量超过170万,抖音主题词播放量达到32.9亿次。以"雪王"为主角的衍生动画《雪王驾到》的B站播放量达1908.8万,评分高达9.9分。</p>
+  <p class="reveal">在雪王堪称"洗脑魔性"的主题曲的"病毒式传播"以及其呆萌讨喜的"大白胖子"形象的长期浸润下,人们对于蜜雪冰城的接受度一点一点地实现了逆转--它不再让人觉得是"没钱才喝"的无奈选择,反之成为了"潮流又省钱"的完美选项。</p>
+  <p class="reveal">这也回应了最开始的那个提问:把喝饮料与情绪价值挂钩并非是绝对的"错误路径",而是比起那些空中楼阁的消费主义营销,<strong>受众更多、更具有普适性的宣传,才更能走入广大消费者的内心。</strong></p>
+</section>
+
+<section id="p5">
+  <span class="part-label">第五部分</span>
+  <h2 class="section-title" data-split>独有而胜</h2>
+  <p class="reveal">谈及便利省钱的解渴需求,类似可口可乐这样随处可见的瓶装饮料难道不是首选吗?这个被瓶装饮料统治了几十年的老赛道,蜜雪冰城这个"新来的现做品牌"是怎么闯进去的?</p>
+  <div class="chart-wrap reveal"><img src="charts/p5_priceband.jpg?v=4" alt="新茶饮价格带分布" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城招股书/门店菜单;竞品价格各品牌官网及大众点评(2024)</span></div></div>
+  <p class="reveal">蜜雪冰城的产品均价处于4-8块的地带,比瓶装饮料均价也许是贵上几块钱;但贵出来的这么这几块钱,却能让消费者体验10-30元价格带的"现制奶茶"的享受与服务。</p>
+  <div class="chart-wrap reveal"><img src="charts/p5_pricewar.jpg?v=4" alt="价格带空白区战场" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪冰城招股书/公开资料整理(2024)</span></div></div>
+  <p class="reveal">最底层的0到2元价格带,主要是瓶装水产品。10到15元是传统中端品牌的地盘。20到35元则为高端品牌区,主要品牌为奈雪、喜茶。而蜜雪冰城所在的4到8元这个价格区间,几乎是没有竞争对手的空白区。</p>
+  <div class="stats-grid reveal--stagger">
+    <div class="stat-card reveal"><div class="number" data-counter="46.1" data-suffix="%">0%</div><div class="label">2024年服务消费占比</div></div>
+    <div class="stat-card reveal"><div class="number">28,227元</div><div class="label">2024年人均消费支出</div></div>
+    <div class="stat-card reveal"><div class="number" data-counter="29.8" data-suffix="%">0%</div><div class="label">食品烟酒占消费支出</div></div>
+    <div class="stat-card reveal"><div class="number">+31%</div><div class="label">六年间人均消费增幅</div></div>
+  </div>
+  <div class="chart-wrap reveal"><img src="charts/p5_service.jpg?v=4" alt="服务消费占比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:国家统计局(2024)</span></div></div>
+  <p class="reveal">据国家统计局,2024年服务消费占人均消费支出的<b>46.1%</b>,较2023年同比增长1个百分点。</p>
+  <div class="chart-wrap reveal"><img src="charts/p5_expstruct.jpg?v=4" alt="消费支出结构" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:国家统计局(2024)</span></div></div>
+  <p class="reveal">2024年,中国人花在"食品烟酒"上的钱占了消费总支出的<b>29.8%</b>,比重居所有品类中的第一位。</p>
+  <div class="chart-wrap reveal"><img src="charts/p5_exptrend.jpg?v=4" alt="人均消费支出趋势" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:国家统计局《居民收入和消费支出情况》(2019-2024)</span></div></div>
+  <p class="reveal">据国家统计局报告,过去六年,中国居民的人均消费支出从2019年的<b>21,559元</b>攀升至2024年的<b>28,227元</b>。消费实力的上涨让人们不再仅仅满足于买到一件物质商品,而是进一步地希望得到一份情绪层面的"体验感"。这样的趋势为现做茶饮增添了一份特有的市场竞争力--"现做体验"。于是,当人们对"服务体验"的需求不断增长时,主打平价现制茶饮的蜜雪冰城在瓶装饮料的市场中开凿出了自己的一番天地。</p>
+</section>
+
+<section id="p6">
+  <span class="part-label">第六部分</span>
+  <h2 class="section-title" data-split>跨海而融</h2>
+  <div class="click-reveal reveal" onclick="this.classList.toggle('open')">
+    <div class="toggle-icon">点击查看雪王的海外战绩 ▼</div>
+    <div class="reveal-content">
+      <div class="stats-grid reveal--stagger" style="margin-top:24px;">
+        <div class="stat-card reveal"><div class="number">270→4,895</div><div class="label">海外门店(2020-2025H1)</div></div>
+        <div class="stat-card reveal"><div class="number">18倍+</div><div class="label">四年半增长</div></div>
+        <div class="stat-card reveal"><div class="number" data-counter="65" data-suffix="%+">0%+</div><div class="label">印尼占海外比例</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="reveal">截至2025年上半年,蜜雪冰城海外门店已达<b>4,895家</b>,从270家到4895家,用四年半的时间在海外市场建立起了一张颇具规模的门店网络。</p>
+  <img src="images/p6_1.jpg?v=4" alt="雪王全球版图" class="asset-hero reveal" loading="lazy">
+  <div class="chart-wrap reveal"><img src="charts/p6_map.png?v=4" alt="海外门店区域分布" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:蜜雪H股招股书(2025.2)</span></div></div>
+  <p class="reveal">由蜜雪H股招股书可知:蜜雪冰城的海外版图主要集中在东南亚。印尼2,667家(海外第一),越南1,304家(东南亚第二),菲律宾337家,马来西亚98家,柬埔寨40家,其他约300家分散在泰国、老挝、缅甸等新兴市场。</p>
+  <div class="chart-wrap reveal"><img src="charts/p6_compare.png?v=4" alt="出海品牌规模对比" class="chart" loading="lazy"><div class="chart-caption"><span>数据来源:CCFA 2024年报及各品牌官方披露</span></div></div>
+  <p class="reveal">据CCFA 2024年报,喜茶、奈雪的茶和霸王茶姬的海外门店数分别约50、40和30家,仍然处于"试水阶段";而蜜雪拥有4895家海外门店,远超其它品牌。</p>
+  <div class="outfit-section reveal" id="outfit">
+    <h3>点击查看奇迹雪王:入乡随俗的海外战袍</h3>
+    <div class="outfit-grid">
+      <button class="outfit-btn active" onclick="changeOutfit(this,'base')">原版雪王</button>
+      <button class="outfit-btn" data-magnetic onclick="changeOutfit(this,'id')">印尼 · 雅加达</button>
+      <button class="outfit-btn" data-magnetic onclick="changeOutfit(this,'vn')">越南</button>
+      <button class="outfit-btn" data-magnetic onclick="changeOutfit(this,'th')">泰国</button>
+    </div>
+    <div class="outfit-preview">
+      <img id="outfitImg" src="images/king_main.png" alt="雪王换装">
+      <div class="outfit-desc" id="outfitDesc">原版雪王:红披风、金王冠、手持冰淇淋权杖的呆萌大白胖子。</div>
+    </div>
+  </div>
+  <p class="reveal">此外,雪王还根据每个地区的文化特色,灵活调整自己的"衣着搭配",入乡随俗,谱写了一段出彩的中国企业出海故事。</p>
+</section>
+
+<section id="end" style="background:linear-gradient(to bottom,#FDF2F2,#FAFAFA);">
+  <span class="part-label" style="background:var(--blue);">结语</span>
+  <h2 class="section-title" data-split style="border-color:var(--blue);color:var(--blue);">惠民而远</h2>
+  <p class="reveal">雪王敲钟的画面看似"不太正经",可回望其来时路,便能清楚看见一条走了近三十年的实业之路--</p>
+  <p class="reveal">从郑州街头的"一元冰淇淋"起步,到全国覆盖的门店,蜜雪冰城用最朴素而真诚的做法向世界证明:民营企业的生命力,从不在花哨的营销或高高在上的品牌定位里,而在于能否站在广大消费者的角度,切实回应那些早已存在却被长期忽视的日常需求。</p>
+  <p class="reveal">它让县城的孩子花几块钱就能买到一份夏日里的清爽甘甜,让"打工人"不必为了一杯饮料而反复掂量钱包,也让海外友人能以最实惠的价格尝到"中国味道"......</p>
+  <p class="reveal">这不仅仅是商业层面的成功,更是一种企业责任与担当的生动体现。</p>
+  <p style="font-size:18px;font-weight:700;color:var(--red);margin-top:24px;">中国式现代化的进程中,蜜雪冰城以自身的实践证明了"以人民为中心"的发展思想并非宏大口号,而是可以落地于每一杯柠檬水、每一家街角门店的实际行动。</p>
+  <p style="font-size:18px;font-weight:700;color:var(--blue);margin-top:16px;">它所创造的奇迹故事也告诉我们:<strong>用心走到最广大民众的生活里去,民众也会回馈一份长久的信任。</strong></p>
+</section>
+
+<section id="sources" class="sources-part">
+  <div class="sources-inner">
+    <span class="part-label">数据汇总</span>
+    <h2 class="section-title" data-split>数据来源</h2>
+    <p class="sources-note">本专题所有图表与数据均来自以下公开来源，点击可跳转原始页面：</p>
+    <div class="src-group">
+      <h3 class="src-cat">行业宏观数据</h3>
+      <ul class="src-list">
+        <li class="src-item">
+          <span class="src-title">中华人民共和国2019年国民经济和社会发展统计公报</span>
+          <a class="src-url" href="https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900600.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1900600.html</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">中华人民共和国2024年国民经济和社会发展统计公报</span>
+          <a class="src-url" href="https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html" target="_blank" rel="noopener">https://www.stats.gov.cn/sj/zxfb/202502/t20250228_1958817.html</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">华经产业研究院：新式茶饮行业研究（二手数据）</span>
+          <a class="src-url" href="https://m.huaon.com/detail/465005.html" target="_blank" rel="noopener">https://m.huaon.com/detail/465005.html</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">窄门餐眼：全国奶茶饮品门店时点</span>
+          <a class="src-url" href="https://m.36kr.com/p/3123689972799746" target="_blank" rel="noopener">https://m.36kr.com/p/3123689972799746</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">艾媒咨询：2024年新式茶饮市场规模3,547.2亿元</span>
+          <a class="src-url" href="https://www.iimedia.cn/c400/106986.html" target="_blank" rel="noopener">https://www.iimedia.cn/c400/106986.html</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">窄门餐眼数据库（门店数据入口）</span>
+          <a class="src-url" href="https://www.canyandata.com/" target="_blank" rel="noopener">https://www.canyandata.com/</a>
+        </li>
+      </ul>
+    </div>
+    <div class="src-group">
+      <h3 class="src-cat">竞品对比数据</h3>
+      <ul class="src-list">
+        <li class="src-item">
+          <span class="src-title">奈雪的茶2024年度报告</span>
+          <a class="src-url" href="https://www.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042901441.pdf" target="_blank" rel="noopener">https://www.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042901441.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">茶百道（四川百茶百道）2024年度报告</span>
+          <a class="src-url" href="https://www.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042800814_c.pdf" target="_blank" rel="noopener">https://www.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042800814_c.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">古茗控股2024年度报告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042901722.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0429/2025042901722.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">古茗控股2025年度报告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401575_c.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401575_c.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">喜茶2024年度报告（披露口径）</span>
+          <a class="src-url" href="https://m.jiemian.com/article/12200587.html" target="_blank" rel="noopener">https://m.jiemian.com/article/12200587.html</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">喜茶：海外布局超70家门店</span>
+          <a class="src-url" href="https://m.bjnews.com.cn/detail/1735804276168431.html" target="_blank" rel="noopener">https://m.bjnews.com.cn/detail/1735804276168431.html</a>
+        </li>
+      </ul>
+    </div>
+    <div class="src-group">
+      <h3 class="src-cat">蜜雪集团自身数据</h3>
+      <ul class="src-list">
+        <li class="src-item">
+          <span class="src-title">蜜雪集团港股招股书（2025）</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0221/2025022100010_c.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0221/2025022100010_c.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">蜜雪集团2024年度报告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042301969.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0423/2025042301969.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">蜜雪集团2024年度业绩公告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032501053.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032501053.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">蜜雪集团2025中期业绩公告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082700284_c.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0827/2025082700284_c.pdf</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">蜜雪集团2025中期报告</span>
+          <a class="src-url" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0923/2025092300254.pdf" target="_blank" rel="noopener">https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0923/2025092300254.pdf</a>
+        </li>
+      </ul>
+    </div>
+    <div class="src-group">
+      <h3 class="src-cat">其他来源与对照</h3>
+      <ul class="src-list">
+        <li class="src-item">
+          <span class="src-title">哔哩哔哩：雪王相关动态与主题曲</span>
+          <a class="src-url" href="https://search.bilibili.com/all?keyword=%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E%E5%85%A8%E7%90%83%E4%B8%BB%E9%A2%98%E6%9B%B2" target="_blank" rel="noopener">https://search.bilibili.com/all?keyword=%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E%E5%85%A8%E7%90%83%E4%B8%BB%E9%A2%98%E6%9B%B2</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">哔哩哔哩：雪王相关动态与主题曲</span>
+          <a class="src-url" href="https://www.bilibili.com/bangumi/play/ss45831" target="_blank" rel="noopener">https://www.bilibili.com/bangumi/play/ss45831</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">QQ音乐：雪王主题曲</span>
+          <a class="src-url" href="https://y.qq.com/n/ryqq/search?w=%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E&amp;t=song" target="_blank" rel="noopener">https://y.qq.com/n/ryqq/search?w=%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E&amp;t=song</a>
+        </li>
+        <li class="src-item">
+          <span class="src-title">抖音：雪王相关话题</span>
+          <a class="src-url" href="https://www.douyin.com/search/%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E" target="_blank" rel="noopener">https://www.douyin.com/search/%E8%9C%9C%E9%9B%AA%E5%86%B0%E5%9F%8E</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>
+  <p class="reveal">数据来源:蜜雪冰城港股招股书(2025)、2024年年报、A股招股书(2022)、各品牌年报、国家统计局、CCFA、澎湃新闻、招商证券</p>
+  <p class="reveal">图表来源:交付图表文件夹(蜜雪冰城数据新闻大赛专题可视化)</p>
+  <p style="margin-top:12px;color:rgba(255,255,255,0.4);">数据新闻大赛 · 蜜雪冰城专题</p>
+</footer>
+
+<script>
+function vote(btn,id){btn.classList.add('selected');document.getElementById(id+'-result').style.display='block';document.getElementById(id+'-result').innerHTML='感谢投票!你选择了:<b>'+btn.textContent+'</b><br><br>继续阅读,答案在下方揭晓~'}
+(function(){var w=[{t:'都市精致',c:'kw-high'},{t:'轻奢治愈',c:'kw-mid'},{t:'新古典国风',c:'kw-mid'},{t:'茶马诗意',c:'kw-low'},{t:'动漫联名',c:'kw-high'},{t:'潮玩风',c:'kw-low'},{t:'大众刚需',c:'kw-sub'},{t:'接地气',c:'kw-sub'},{t:'平价快乐',c:'kw-sub'},{t:'复古港风',c:'kw-low'},{t:'市井温柔',c:'kw-sub'},{t:'美式极简',c:'kw-low'}];var c=document.getElementById('kw-area');w.forEach(function(a,i){var e=document.createElement('span');e.className='kw-word '+a.c;e.textContent=a.t;e.style.animationDelay=(i*0.08)+'s';c.appendChild(e)})})();
+</script>
+
+<script>
+(function(){
+  var king=document.getElementById('heroKing');
+  if(!king) return;
+  var fi=0;
+  var frames=['images/king_gong_c.png','images/king_gong_l.png','images/king_gong_c.png','images/king_gong_r.png'];
+  setInterval(function(){
+    fi=(fi+1)%frames.length;
+    king.src=frames[fi];
+    if(fi===0||fi===2){
+      king.style.transform='translate(-50%,-50%) scale(1.10)';
+      setTimeout(function(){ king.style.transform='translate(-50%,-50%) scale(1)'; },160);
+    }
+  },220);
+})();
+</script>
+
+<script>
+var OUTFITS = {
+  base:{img:'images/king_main.png', desc:'原版雪王:红披风、金王冠、手持冰淇淋权杖的呆萌大白胖子。'},
+  id:{img:'images/印尼1.png', desc:'印尼·雅加达:雪王戴斗笠、持克力士剑(Kris,UNESCO非遗);开斋节/独立日换巴迪克蜡染衬衫(印尼国服)。'},
+  vn:{img:'images/越南1.png', desc:'越南:雪王身着奥黛(Áo dài),融入当地优雅服饰文化。'},
+  th:{img:'images/泰国1.png', desc:'泰国:雪王配泰服金饰,披芒果糯米饭黄袍色,喜庆又接地气。'}
+};
+function changeOutfit(btn,k){
+  var o=OUTFITS[k]; if(!o) return;
+  var im=document.getElementById('outfitImg');
+  var de=document.getElementById('outfitDesc');
+  if(im) im.src=o.img;
+  if(de) de.textContent=o.desc;
+  document.querySelectorAll('#outfit .outfit-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+}
+</script>
+
+<script>
+(function(){
+  var revs = document.querySelectorAll('.reveal, .reveal--stagger');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(el){ io.observe(el); });
+  } else { revs.forEach(function(el){ el.classList.add('in-view'); }); }
+
+  document.querySelectorAll('[data-split]').forEach(function(t){
+    var text = t.textContent.trim(); t.textContent='';
+    var chars=[];
+    Array.from(text).forEach(function(ch,i){
+      var s=document.createElement('span'); s.className='split-char';
+      s.style.transitionDelay=(i*32)+'ms'; s.textContent=(ch===' '?'\u00A0':ch);
+      t.appendChild(s); chars.push(s);
+    });
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ chars.forEach(function(c){c.classList.add('in');}); io2.unobserve(t); } });
+    }, {threshold:0.4});
+    io2.observe(t);
+  });
+
+  var counters=document.querySelectorAll('[data-counter]');
+  if ('IntersectionObserver' in window && counters.length){
+    var io3=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target, end=parseFloat(el.getAttribute('data-counter')),
+            suf=el.getAttribute('data-suffix')||'', dec=(el.getAttribute('data-decimals')||'0')|0,
+            dur=(el.getAttribute('data-duration')||'1500')|0, t0=performance.now();
+        function step(t){
+          var p=Math.min((t-t0)/dur,1), v=end*(1-Math.pow(1-p,3));
+          el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString())+suf;
+          if(p<1) requestAnimationFrame(step);
+          else el.textContent=(dec?end.toFixed(dec):end.toLocaleString())+suf;
+        }
+        requestAnimationFrame(step); io3.unobserve(el);
+      });
+    }, {threshold:0.5});
+    counters.forEach(function(c){ io3.observe(c); });
+  }
+
+  document.querySelectorAll('[data-magnetic]').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r=el.getBoundingClientRect();
+      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.2)+'px,'+((e.clientY-r.top-r.height/2)*0.3)+'px)';
+    });
+    el.addEventListener('mouseleave', function(){ el.style.transform=''; });
+  });
+})();
+</script>
+</body>
+</html>
